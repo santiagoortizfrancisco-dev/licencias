@@ -1,55 +1,339 @@
-<!doctype html><html lang="es-PR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Licencias"><meta name="theme-color" content="#0d9488"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Licencias · RMSOrders y RMSEmail</title><style>
-body{margin:0;font:16px/1.5 system-ui,-apple-system,sans-serif;background:#eefbf8;color:#0f2e2b}main{max-width:900px;margin:auto;padding:16px}
-h1{color:#134e4a}input,select{min-height:44px;border:2px solid #99f6e4;border-radius:10px;padding:0 10px;font-size:16px}
-button{min-height:44px;border:0;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer;margin:2px}
-.ok{background:#0d9488;color:#fff}.no{background:#ffe4e6;color:#9f1239}.gr{background:#e5e7eb}
-.t{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002}.t h3{margin:0}
-.pill{border-radius:99px;padding:2px 10px;font-weight:700;font-size:14px}.pendiente{background:#fef3c7;color:#92400e}.aprobada{background:#ccfbf1;color:#134e4a}
-.rechazada,.desactivada{background:#ffe4e6;color:#9f1239}
-.big label{display:block;font-size:22px;font-weight:800;margin-bottom:8px}.big .row{display:flex;gap:8px}
-.big input{flex:1;min-width:0;min-height:64px;font-size:26px;border-width:3px;border-radius:14px}.big .eye{min-height:64px;font-size:18px;padding:0 16px}
-.big .wide{width:100%;min-height:64px;font-size:22px;margin-top:12px;border-radius:14px}.big .m{font-size:16px}.m{color:#5b6b69;font-size:14px}.f{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
-.prod{border-radius:6px;padding:1px 8px;font-size:13px;font-weight:800;background:#e0e7ff;color:#3730a3;margin-right:6px}.prod.RMSOrders{background:#ccfbf1;color:#134e4a}.prod.HerramientasPOS{background:#fee2e2;color:#991b1b}
-</style></head><body><main><h1>Licencias</h1>
-<div id="login" class="t big"><label for="pw">Tu clave</label>
-<div class="row"><input id="pw" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password" onkeydown="if(event.key==='Enter')go()">
-<button type="button" class="gr eye" onclick="ver()" id="eye">Ver</button></div>
-<button class="ok wide" onclick="go()">Entrar</button>
-<p class="m">Se queda guardada en este celular: la escribes una sola vez.</p></div>
-<p id="out" hidden><button class="gr" onclick="salir()">Salir (olvidar la clave en este celular)</button></p>
-<p id="err" class="no" hidden></p><div id="list"></div>
+<!doctype html>
+<html lang="es-PR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d9488">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Licencias">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<title>Licencias</title>
+<style>
+:root{--v:#0d9488;--vd:#0f766e;--vk:#134e4a;--vl:#ccfbf1;--fondo:#f1f7f6;--a:#b45309;--al:#fef3c7;--r:#be123c;--rl:#ffe4e6;--g:#64748b;--gl:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fondo);color:#0f2e2b;padding-bottom:90px}
+main{max-width:860px;margin:auto;padding:0 14px}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:46px;padding:0 16px;font-weight:700}
+button:disabled{opacity:.6;cursor:wait}
+.verde{background:var(--v);color:#fff}.verde:active{background:var(--vd)}
+.rojo{background:var(--rl);color:var(--r)}.gris{background:var(--gl);color:#1e293b}.blanco{background:#fff;color:var(--vk);border:2px solid var(--vl)}
+input,select{min-height:46px;border:2px solid #cbd5e1;border-radius:12px;padding:0 12px;background:#fff;width:100%}
+input:focus,select:focus{outline:3px solid var(--vl);border-color:var(--v)}
+.oculto{display:none!important}
+
+/* Arriba */
+header{position:sticky;top:0;z-index:5;background:var(--v);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+header .in{max-width:860px;margin:auto;display:flex;align-items:center;gap:8px}
+header h1{font-size:22px;margin:0;flex:1}
+header button{background:#ffffff26;color:#fff;min-height:40px;padding:0 12px}
+
+/* Entrar */
+#entrar{max-width:420px;margin:40px auto;background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 10px 30px -18px #0f766e88;text-align:center}
+#entrar .logo{width:72px;height:72px;margin:0 auto 6px;display:block}
+#entrar h2{margin:4px 0 2px;color:var(--vk);font-size:26px}
+#entrar p{color:var(--g);margin:0 0 18px}
+#entrar .fila{display:flex;gap:8px}
+#entrar input{font-size:22px;min-height:58px;text-align:center}
+#entrar .fila button{min-height:58px}
+#entrar .grande{width:100%;min-height:58px;font-size:20px;margin-top:12px}
+.msg-error{color:var(--r);font-weight:700;margin-top:10px;min-height:1.4em}
+
+/* Resumen */
+.cuadros{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}
+.cuadro{background:#fff;border-radius:14px;padding:10px 6px;text-align:center;border:3px solid transparent;box-shadow:0 1px 3px #0001}
+.cuadro b{display:block;font-size:28px;line-height:1.1}
+.cuadro span{font-size:13px;font-weight:700;color:var(--g)}
+.cuadro.on{border-color:var(--v)}
+.cuadro.pend b{color:var(--a)}.cuadro.prob b{color:var(--r)}.cuadro.act b{color:var(--vd)}.cuadro.todas b{color:#334155}
+@media (max-width:480px){.cuadro b{font-size:24px}.cuadro span{font-size:12px}}
+.filtros{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;min-height:38px;border-radius:99px;padding:0 14px;background:#fff;color:#334155;border:2px solid var(--gl);font-weight:700}
+.chip.on{background:var(--vk);color:#fff;border-color:var(--vk)}
+.buscar{margin:8px 0 4px}
+
+/* Avisos en este celular */
+.banda{background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0;display:flex;gap:10px;align-items:center;box-shadow:0 1px 3px #0001}
+.banda p{margin:0;flex:1;font-size:15px}
+
+/* Tarjetas */
+.titulo-lista{color:var(--vk);font-size:18px;margin:16px 2px 6px}
+.tarjeta{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002;border-left:6px solid var(--gl)}
+.tarjeta.pendiente{border-left-color:#f59e0b}.tarjeta.aprobada{border-left-color:var(--v)}.tarjeta.rechazada,.tarjeta.desactivada{border-left-color:#94a3b8}
+.tarjeta.con-problema{border-left-color:var(--r)}
+.tarjeta.brilla{animation:brilla 1.6s}
+@keyframes brilla{0%{box-shadow:0 0 0 4px var(--v)}100%{box-shadow:0 1px 3px #0002}}
+.cab{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.prod{border-radius:8px;padding:2px 9px;font-size:13px;font-weight:800;background:#e0e7ff;color:#3730a3}
+.prod.RMSOrders{background:var(--vl);color:var(--vk)}.prod.HerramientasPOS{background:#fee2e2;color:#991b1b}.prod.RMSEmail{background:#e0f2fe;color:#075985}
+.estado{border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;margin-left:auto}
+.estado.pendiente{background:var(--al);color:var(--a)}.estado.aprobada{background:var(--vl);color:var(--vk)}.estado.rechazada,.estado.desactivada{background:var(--gl);color:#475569}
+.tienda{font-size:20px;font-weight:800;margin:6px 0 0;color:#0f2e2b}
+.datos{color:var(--g);font-size:15px}
+.datos a{color:var(--vd);font-weight:700;text-decoration:none}
+.aviso{border-radius:10px;padding:8px 10px;margin:8px 0 0;font-weight:700;font-size:15px}
+.aviso.problema{background:var(--rl);color:var(--r)}.aviso.vence{background:var(--al);color:var(--a)}.aviso.pendiente{background:var(--al);color:var(--a)}
+.vence-txt{margin-top:6px;font-size:15px}
+.acciones{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acciones .todo{grid-column:1/-1}
+.acciones label{font-size:13px;font-weight:700;color:var(--g);display:block;margin-bottom:2px}
+details{margin-top:10px;font-size:14px;color:var(--g)}
+summary{cursor:pointer;font-weight:700;color:var(--vd);min-height:32px}
+details div{padding:4px 0}
+.vacio{text-align:center;color:var(--g);padding:30px 10px;background:#fff;border-radius:16px;margin-top:12px}
+.cargando{text-align:center;color:var(--g);padding:40px}
+
+/* Mensaje abajo */
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 60px));visibility:hidden;transition:transform .25s,visibility .25s;z-index:20;
+  max-width:92vw;width:520px;border-radius:16px;padding:14px 16px;font-weight:700;font-size:17px;box-shadow:0 12px 30px -10px #0006;background:var(--vk);color:#fff}
+#toast.ver{transform:translate(-50%,0);visibility:visible}#toast.mal{background:var(--r)}
+</style>
+</head>
+<body>
+<header id="barra" class="oculto"><div class="in">
+  <h1>Licencias</h1>
+  <button id="b-actualizar" title="Buscar cambios">⟳ Actualizar</button>
+  <button id="b-salir" title="Olvidar la clave en este equipo">Salir</button>
+</div></header>
+
+<main>
+  <section id="entrar">
+    <svg class="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0d9488"/><path d="M20 30v-6a12 12 0 0 1 24 0v6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="15" y="29" width="34" height="24" rx="6" fill="#fff"/><circle cx="32" cy="40" r="4" fill="#0d9488"/></svg>
+    <h2>Licencias</h2>
+    <p>RMSOrders · RMSEmail · AR PR · Herramientas POS</p>
+    <div class="fila">
+      <input id="clave" type="password" placeholder="Tu clave" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password">
+      <button class="gris" id="b-ver" type="button">Ver</button>
+    </div>
+    <button class="verde grande" id="b-entrar">Entrar</button>
+    <div class="msg-error" id="error-entrar"></div>
+    <p style="font-size:14px;margin-top:8px">La clave se guarda en este equipo: la escribes una sola vez.</p>
+  </section>
+
+  <section id="panel" class="oculto">
+    <div class="cuadros">
+      <button class="cuadro pend" data-vista="pendientes"><b id="n-pendientes">0</b><span>Por aprobar</span></button>
+      <button class="cuadro prob" data-vista="problemas"><b id="n-problemas">0</b><span>Problemas</span></button>
+      <button class="cuadro act" data-vista="activas"><b id="n-activas">0</b><span>Activas</span></button>
+      <button class="cuadro todas" data-vista="todas"><b id="n-todas">0</b><span>Todas</span></button>
+    </div>
+    <div class="filtros" id="productos"></div>
+    <input class="buscar" id="buscar" type="search" placeholder="Buscar tienda, pueblo o contacto…">
+    <div class="banda oculto" id="banda-avisos">
+      <p id="avisos-txt">Recibe un aviso en este celular cuando alguien pida licencia o haya un problema.</p>
+      <button class="verde" id="b-avisos">🔔 Prender avisos</button>
+    </div>
+    <h2 class="titulo-lista" id="titulo-lista"></h2>
+    <div id="lista"><div class="cargando">Cargando…</div></div>
+    <div class="banda" style="margin-top:22px">
+      <p>¿Llegan los avisos? Manda uno de prueba al email y a los celulares.</p>
+      <button class="blanco" id="b-probar">Probar avisos</button>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+
 <script>
-const store = { get: () => { try { return localStorage.getItem('pw') || '' } catch { return '' } }, set: (v) => { try { v ? localStorage.setItem('pw', v) : localStorage.removeItem('pw') } catch {} } }
-let pw = store.get()
-const base = "https://vjhlmonruyonnpwmxyyu.supabase.co/functions/v1/quick-responder"
-// Si Supabase contesta "Clave incorrecta" desde una copia vieja de la función, trata otra vez (una vez más)
-async function call(p, body, tries = 2) {
-  const r = await fetch(base + p, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin': pw }, body: JSON.stringify(body || {}) })
-  const d = await r.json()
-  if (r.status === 401 && tries > 1) { await new Promise((ok) => setTimeout(ok, 1500)); return call(p, body, tries - 1) }
-  if (!r.ok) throw new Error(d.error)
+const SERVICIO = "https://vjhlmonruyonnpwmxyyu.supabase.co/functions/v1/quick-responder"
+const NOMBRE = { RMSOrders: 'RMSOrders', RMSEmail: 'RMSEmail', ARPR: 'AR PR', HerramientasPOS: 'Herramientas POS' }
+const $ = (id) => document.getElementById(id)
+const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';')
+const guardada = { get: () => { try { return localStorage.getItem('pw') || '' } catch { return '' } }, set: (v) => { try { v ? localStorage.setItem('pw', v) : localStorage.removeItem('pw') } catch {} } }
+let clave = guardada.get(), filas = [], vista = 'pendientes', prod = '', vapid = ''
+
+// ── Hablar con el servicio ──
+async function llamar(ruta, datos, intentos = 2) {
+  let r
+  try { r = await fetch(SERVICIO + ruta, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin': clave }, body: JSON.stringify(datos || {}) }) }
+  catch { throw new Error('No hay conexión con el servicio de licencias. Revisa el internet.') }
+  const d = await r.json().catch(() => ({}))
+  // Supabase a veces contesta desde una copia vieja: se trata otra vez
+  if (r.status === 401 && intentos > 1) { await new Promise((ok) => setTimeout(ok, 1500)); return llamar(ruta, datos, intentos - 1) }
+  if (!r.ok) throw new Error(d.error || ('El servicio contestó ' + r.status))
   return d
 }
-const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';')
-const d = (s) => s ? new Date(s).toLocaleString('es-PR', { timeZone: 'America/Puerto_Rico' }) : '—'
-function plus(m) { const x = new Date(); x.setMonth(x.getMonth() + m); return x.toISOString().slice(0, 10) }
-async function go() {
-  pw = pw || document.getElementById('pw').value.trim()
-  try { const l = await call('/admin/lista'); store.set(pw); document.getElementById('login').hidden = true; document.getElementById('out').hidden = false; document.getElementById('err').hidden = true; show(l) }
-  catch (e) { pw = ''; store.set(''); err(e.message) }
+
+let tt
+function mensaje(texto, mal) {
+  const t = $('toast'); t.textContent = texto; t.className = 'ver' + (mal ? ' mal' : '')
+  clearTimeout(tt); tt = setTimeout(() => { t.className = mal ? 'mal' : '' }, mal ? 6000 : 3500)
 }
-function salir() { store.set(''); location.reload() }
-function ver() { const i = document.getElementById('pw'); const show = i.type === 'password'; i.type = show ? 'text' : 'password'; document.getElementById('eye').textContent = show ? 'Ocultar' : 'Ver' }
-function err(m) { const e = document.getElementById('err'); e.textContent = m; e.hidden = false }
-function show(l) {
-  document.getElementById('list').innerHTML = l.length ? l.map((r) => '<div class="t"><h3><span class="prod ' + e(r.producto) + '">' + e(r.producto) + '</span>' + e(r.tienda) + ' <span class="pill ' + e(r.estado) + '">' + e(r.estado) + '</span></h3>'
-    + '<div class="m">' + [r.contacto, r.telefono, r.email, r.pueblo].filter(Boolean).map(e).join(' · ') + '<br>Base ' + e(r.base) + ' en ' + e(r.servidor) + ' · versión ' + e(r.version) + ' · pidió ' + d(r.creada) + ' · última revisión ' + d(r.ultima_revision) + (r.vence ? ' · <b>vence ' + r.vence + '</b>' : '') + (r.notas ? '<br>Nota: ' + e(r.notas) : '') + '</div>'
-    + '<div class="f">Vence: <select id="v' + r.id + '"><option value="' + plus(3) + '">3 meses (prueba)</option><option value="' + plus(1) + '">1 mes</option><option value="' + plus(12) + '">1 año</option><option value="">Sin vencimiento</option></select>'
-    + '<input id="n' + r.id + '" placeholder="Nota (opcional)">'
-    + '<button class="ok" onclick="act(\'' + r.id + '\',\'aprobar\')">Aprobar</button><button class="no" onclick="act(\'' + r.id + '\',\'rechazar\')">Rechazar</button><button class="gr" onclick="act(\'' + r.id + '\',\'desactivar\')">Desactivar</button></div></div>').join('')
-    : '<p>No hay solicitudes todavía.</p>'
+
+// ── Entrar ──
+async function entrar() {
+  const b = $('b-entrar'); $('error-entrar').textContent = ''
+  if (!clave) clave = $('clave').value.trim()
+  if (!clave) { $('error-entrar').textContent = 'Escribe tu clave.'; return }
+  b.disabled = true; b.textContent = 'Entrando…'
+  try {
+    await cargar()
+    guardada.set(clave)
+    $('entrar').classList.add('oculto'); $('panel').classList.remove('oculto'); $('barra').classList.remove('oculto')
+    prepararAvisos()
+  } catch (x) {
+    clave = ''; guardada.set('')
+    $('error-entrar').textContent = x.message
+  } finally { b.disabled = false; b.textContent = 'Entrar' }
 }
-async function act(id, accion) { document.getElementById('err').hidden = true; try { await call('/admin/accion', { id, accion, vence: document.getElementById('v' + id).value, notas: document.getElementById('n' + id).value }); show(await call('/admin/lista')) } catch (e) { err(e.message) } }
-if (pw) go()
-</script></main></body></html>
+$('b-entrar').onclick = entrar
+$('clave').onkeydown = (ev) => { if (ev.key === 'Enter') entrar() }
+$('b-ver').onclick = () => { const i = $('clave'), ver = i.type === 'password'; i.type = ver ? 'text' : 'password'; $('b-ver').textContent = ver ? 'Ocultar' : 'Ver' }
+$('b-salir').onclick = () => { if (confirm('¿Olvidar la clave en este equipo?')) { guardada.set(''); location.reload() } }
+$('b-actualizar').onclick = async () => { try { await cargar(); mensaje('Al día ✓') } catch (x) { mensaje(x.message, true) } }
+
+async function cargar() {
+  const d = await llamar('/admin/lista')
+  filas = Array.isArray(d) ? d.map((f) => ({ ...f, avisos: f.avisos || [] })) : d.filas
+  vapid = d.vapid || ''
+  pintar()
+}
+
+// ── Qué se ve ──
+const tieneProblema = (f) => f.avisos.some((a) => a.nivel === 'problema' || a.nivel === 'vence')
+const VISTAS = {
+  pendientes: { titulo: 'Por aprobar', f: (f) => f.estado === 'pendiente', vacio: 'No hay nadie esperando licencia. 👍' },
+  problemas: { titulo: 'Necesitan tu atención', f: tieneProblema, vacio: 'No hay problemas. Todo bien. 👍' },
+  activas: { titulo: 'Activas', f: (f) => f.estado === 'aprobada', vacio: 'No hay licencias activas.' },
+  todas: { titulo: 'Todas', f: () => true, vacio: 'No hay licencias todavía.' },
+}
+document.querySelectorAll('.cuadro').forEach((c) => { c.onclick = () => { vista = c.dataset.vista; pintar() } })
+$('buscar').oninput = () => pintar()
+
+function pintar() {
+  const delProd = filas.filter((f) => !prod || f.producto === prod)
+  for (const k of Object.keys(VISTAS)) $('n-' + k).textContent = delProd.filter(VISTAS[k].f).length
+  document.querySelectorAll('.cuadro').forEach((c) => c.classList.toggle('on', c.dataset.vista === vista))
+  // Productos que existen
+  const hay = [...new Set(filas.map((f) => f.producto))]
+  $('productos').innerHTML = ['', ...hay].map((p) => '<button class="chip' + (p === prod ? ' on' : '') + '" data-prod="' + e(p) + '">' + (p ? e(NOMBRE[p] || p) : 'Todos') + '</button>').join('')
+  $('productos').querySelectorAll('.chip').forEach((c) => { c.onclick = () => { prod = c.dataset.prod; pintar() } })
+  const q = $('buscar').value.trim().toLowerCase()
+  const lista = delProd.filter(VISTAS[vista].f)
+    .filter((f) => !q || [f.tienda, f.pueblo, f.contacto, f.telefono, f.email, f.base].join(' ').toLowerCase().includes(q))
+    // Primero lo que tiene problema, después lo más nuevo
+    .sort((a, b) => (tieneProblema(b) - tieneProblema(a)) || String(b.creada).localeCompare(String(a.creada)))
+  $('titulo-lista').textContent = VISTAS[vista].titulo + (lista.length ? ' (' + lista.length + ')' : '')
+  $('lista').innerHTML = lista.length ? lista.map(tarjeta).join('') : '<div class="vacio">' + (q ? 'No encontré "' + e(q) + '".' : VISTAS[vista].vacio) + '</div>'
+}
+
+const fecha = (s) => s ? new Date(s).toLocaleString('es-PR', { timeZone: 'America/Puerto_Rico', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '—'
+const dia = (s) => s ? s.split('-').reverse().join('/') : ''
+const mas = (meses) => { const x = new Date(); x.setMonth(x.getMonth() + meses); return x.toISOString().slice(0, 10) }
+const opcionesVence = () => '<option value="' + mas(3) + '">3 meses (prueba)</option><option value="' + mas(1) + '">1 mes</option><option value="' + mas(12) + '">1 año</option><option value="">Sin vencimiento</option>'
+
+function tarjeta(f) {
+  const id = e(f.id)
+  const contacto = [f.pueblo, f.contacto, f.telefono ? '<a href="tel:' + e(f.telefono) + '">' + e(f.telefono) + '</a>' : '', f.email ? '<a href="mailto:' + e(f.email) + '">' + e(f.email) + '</a>' : '']
+    .filter(Boolean).map((x) => x.startsWith('<a') ? x : e(x)).join(' · ')
+  const avisos = f.avisos.map((a) => '<div class="aviso ' + e(a.nivel) + '">' + (a.nivel === 'problema' ? '⚠️ ' : '⏳ ') + e(a.texto) + '</div>').join('')
+  let acciones = ''
+  if (f.estado === 'pendiente') {
+    acciones = '<div class="todo"><label>¿Por cuánto tiempo?</label><select id="v-' + id + '">' + opcionesVence() + '</select></div>'
+      + '<button class="verde" data-acc="aprobar" data-id="' + id + '">✅ Aprobar</button><button class="rojo" data-acc="rechazar" data-id="' + id + '">Rechazar</button>'
+  } else if (f.estado === 'aprobada') {
+    acciones = '<div class="todo"><label>Cambiar vencimiento</label><select id="v-' + id + '">' + opcionesVence() + '</select></div>'
+      + '<button class="verde" data-acc="aprobar" data-id="' + id + '">Guardar fecha</button><button class="rojo" data-acc="desactivar" data-id="' + id + '">Desactivar</button>'
+  } else {
+    acciones = '<div class="todo"><label>¿Por cuánto tiempo?</label><select id="v-' + id + '">' + opcionesVence() + '</select></div>'
+      + '<button class="verde todo" data-acc="aprobar" data-id="' + id + '">✅ Aprobar otra vez</button>'
+  }
+  const estadoTxt = { pendiente: 'Por aprobar', aprobada: 'Activa', rechazada: 'Rechazada', desactivada: 'Desactivada' }[f.estado] || f.estado
+  return '<article class="tarjeta ' + e(f.estado) + (f.avisos.some((a) => a.nivel === 'problema') ? ' con-problema' : '') + '" id="t-' + id + '">'
+    + '<div class="cab"><span class="prod ' + e(f.producto) + '">' + e(NOMBRE[f.producto] || f.producto) + '</span><span class="estado ' + e(f.estado) + '">' + e(estadoTxt) + '</span></div>'
+    + '<div class="tienda">' + e(f.tienda) + '</div>'
+    + (contacto ? '<div class="datos">' + contacto + '</div>' : '')
+    + (f.estado === 'aprobada' ? '<div class="vence-txt">' + (f.vence ? 'Vence el <b>' + dia(f.vence) + '</b>' : '<b>Sin vencimiento</b>') + '</div>' : '')
+    + avisos
+    + '<div class="acciones">' + acciones + '</div>'
+    + '<details><summary>Más datos</summary><div>Base <b>' + e(f.base) + '</b> en <b>' + e(f.servidor) + '</b> · versión ' + e(f.version || '—') + '</div>'
+    + '<div>Pidió: ' + fecha(f.creada) + ' · Decidida: ' + fecha(f.decidida) + '</div><div>Última vez que se reportó: ' + fecha(f.ultima_revision) + '</div>'
+    + (f.notas ? '<div>Nota: ' + e(f.notas) + '</div>' : '') + '<div style="font-size:12px">ID ' + id + '</div></details>'
+    + '</article>'
+}
+
+// ── Aprobar / Rechazar / Desactivar ──
+$('lista').addEventListener('click', async (ev) => {
+  const b = ev.target.closest('button[data-acc]')
+  if (!b) return
+  const id = b.dataset.id, acc = b.dataset.acc, f = filas.find((x) => x.id === id)
+  if (!f) return
+  if (acc === 'rechazar' && !confirm('¿Rechazar la licencia de ' + f.tienda + '?\n\nLa tienda no va a poder usar ' + (NOMBRE[f.producto] || f.producto) + '.')) return
+  if (acc === 'desactivar' && !confirm('¿Desactivar la licencia de ' + f.tienda + '?\n\nDeja de funcionar en la próxima revisión (máximo 6 horas).')) return
+  const sel = $('v-' + id), vence = sel ? sel.value : ''
+  const antes = b.textContent
+  b.closest('.acciones').querySelectorAll('button,select').forEach((x) => { x.disabled = true })
+  b.textContent = { aprobar: 'Guardando…', rechazar: 'Rechazando…', desactivar: 'Desactivando…' }[acc]
+  try {
+    const r = await llamar('/admin/accion', { id, accion: acc, vence })
+    const i = filas.findIndex((x) => x.id === id)
+    if (r.fila && i >= 0) filas[i] = r.fila
+    else await cargar().catch(() => {}) // el servicio de antes no devuelve la fila: se busca la lista otra vez
+    const quien = f.tienda + ' (' + (NOMBRE[f.producto] || f.producto) + ')'
+    mensaje(acc === 'aprobar' ? '✅ Aprobada: ' + quien + (vence ? ' hasta el ' + dia(vence) : ', sin vencimiento') + '. La tienda la recibe en su próxima revisión.'
+      : acc === 'rechazar' ? 'Rechazada: ' + quien : 'Desactivada: ' + quien)
+    // Si ya no le toca a esta pestaña (ej. aprobaste una pendiente), se queda a la vista un momento y después se mueve
+    pintar()
+    const t = $('t-' + id); if (t) { t.classList.add('brilla'); t.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }
+  } catch (x) {
+    mensaje('No se pudo: ' + x.message, true)
+    b.closest('.acciones').querySelectorAll('button,select').forEach((y) => { y.disabled = false })
+    b.textContent = antes
+  }
+})
+
+// ── Avisos en este celular (notificaciones) ──
+const b64u = (s) => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, (c) => c.charCodeAt(0)) }
+const puedeAvisar = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && location.protocol === 'https:'
+const esIphone = () => /iPhone|iPad/.test(navigator.userAgent)
+const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone
+
+async function prepararAvisos() {
+  const banda = $('banda-avisos'), txt = $('avisos-txt'), btn = $('b-avisos')
+  if (location.protocol !== 'https:') return // la página en la PC (doble clic): los avisos llegan por email
+  banda.classList.remove('oculto')
+  if (esIphone() && !instalada()) {
+    txt.innerHTML = 'Para recibir avisos en el iPhone: toca <b>Compartir</b> (□↑) → <b>Agregar a pantalla de inicio</b>, y abre Licencias desde ese ícono.'
+    btn.classList.add('oculto'); return
+  }
+  if (!puedeAvisar() || !vapid) { txt.textContent = !vapid ? 'Los avisos en el celular todavía no están puestos en el servicio (faltan las claves VAPID).' : 'Este navegador no puede recibir avisos.'; btn.classList.add('oculto'); return }
+  const reg = await navigator.serviceWorker.register('sw.js')
+  const ya = await reg.pushManager.getSubscription()
+  if (ya && Notification.permission === 'granted') {
+    await llamar('/admin/push', { sub: ya.toJSON(), equipo: navigator.userAgent.slice(0, 120) }).catch(() => {})
+    txt.textContent = '🔔 Los avisos están prendidos en este celular.'
+    btn.textContent = 'Apagar'; btn.className = 'gris'
+    btn.onclick = async () => { await llamar('/admin/push', { sub: ya.toJSON(), quitar: true }).catch(() => {}); await ya.unsubscribe(); mensaje('Avisos apagados en este celular'); prepararAvisos() }
+  } else {
+    txt.textContent = 'Recibe un aviso en este celular cuando alguien pida licencia o haya un problema.'
+    btn.textContent = '🔔 Prender avisos'; btn.className = 'verde'
+    btn.onclick = async () => {
+      btn.disabled = true
+      try {
+        if ((await Notification.requestPermission()) !== 'granted') throw new Error('No diste permiso. Ve a Ajustes → Notificaciones → Licencias y préndelo.')
+        const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(vapid) })
+        await llamar('/admin/push', { sub: sub.toJSON(), equipo: navigator.userAgent.slice(0, 120) })
+        mensaje('🔔 Listo: este celular va a recibir los avisos')
+        prepararAvisos()
+      } catch (x) { mensaje(x.message, true) } finally { btn.disabled = false }
+    }
+  }
+}
+
+$('b-probar').onclick = async () => {
+  const b = $('b-probar'); b.disabled = true; b.textContent = 'Enviando…'
+  try {
+    const r = await llamar('/admin/probar')
+    const ok = (v) => v === 'ok' ? 'llegó ✓' : v
+    mensaje('Email: ' + ok(r.email) + ' · Celular: ' + ok(r.celular), r.email !== 'ok' && r.celular !== 'ok')
+  } catch (x) { mensaje(x.message, true) } finally { b.disabled = false; b.textContent = 'Probar avisos' }
+}
+
+// Al volver al app (desde una notificación o de otra app), buscar cambios
+document.addEventListener('visibilitychange', () => { if (!document.hidden && clave && !$('panel').classList.contains('oculto')) cargar().catch(() => {}) })
+if (clave) entrar()
+</script>
+</body>
+</html>
